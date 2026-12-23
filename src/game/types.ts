@@ -29,9 +29,10 @@ export type CompactMap = {
 
 export type Vec = { x: number; y: number };
 
-export type Climber = {
+export type Walker = {
   id: string;
   name: string;
+  hat: string;
   x: number;
   y: number;
   node: number;
@@ -40,8 +41,41 @@ export type Climber = {
   walking: boolean;
   facing: 1 | -1;
   reactUntil: number;
-  lookX: number;
-  lookY: number;
+};
+
+export type Climber = Walker;
+
+export type Chest = {
+  id: number;
+  node: number;
+  x: number;
+  y: number;
+  starter: boolean;
+};
+
+export type UpgradeId = "boots" | "lantern" | "pack";
+export type ItemId = "snack" | "scrap" | "charm";
+
+export type SaveData = {
+  v: 1;
+  coins: number;
+  gems: number;
+  energy: number;
+  playMs: number;
+  lastSeen: number;
+  boots: number;
+  lantern: number;
+  pack: number;
+  petRank: number;
+  claimed: string[];
+  opened: number[];
+  bag: Partial<Record<ItemId, number>>;
+  fog: string;
+  selected: number;
+  mute: boolean;
+  tutorial: number;
+  climbers: Array<{ node: number; x: number; y: number; path: number[]; pathI: number; walking: boolean }>;
+  pet: { node: number; x: number; y: number; path: number[]; pathI: number; walking: boolean };
 };
 
 export type Sparkle = {

@@ -47,13 +47,56 @@ export const CONFIG = {
     unblockedMs: 10 * 60 * 1000,
   },
 
-  climbers: {
-    count: 3,
-    startUnlocked: 1,
+  climbers: [
+    { id: "wren", name: "Wren", hat: "#e06a55" },
+    { id: "moss", name: "Moss", hat: "#5f7a58" },
+    { id: "lark", name: "Lark", hat: "#4f8fbf" },
+  ],
+
+  upgrades: {
+    boots: { label: "Boots", detail: "Faster walking", baseCost: 20, growth: 1.62, perLevel: 0.22, max: 8 },
+    lantern: { label: "Lantern", detail: "Wider fog light", baseCost: 24, growth: 1.62, perLevel: 16, max: 8 },
+    pack: { label: "Pack", detail: "Richer chests", baseCost: 28, growth: 1.62, perLevel: 0.28, max: 8 },
+  },
+
+  pet: {
+    name: "Pip",
+    metersPerSecond: 16,
+    radiusM: 52,
+    gemCost: 3,
+    radiusPerRank: 22,
+    maxRank: 4,
+  },
+
+  chest: {
+    count: 28,
+    seed: 11,
+    firstSeconds: 16,
+    coinMin: 6,
+    coinMax: 14,
+    gemChance: 0.12,
+    openM: 22,
+  },
+
+  claim: {
+    coins: 45,
+    gems: 1,
+    arriveM: 28,
+  },
+
+  items: {
+    snack: { name: "Trail snack", detail: "Restores energy", energy: 12 },
+    scrap: { name: "Map scrap", detail: "Clears a patch of fog", radiusM: 130 },
+    charm: { name: "Summit charm", detail: "A pocket of coins", coins: 18 },
   },
 
   offline: {
     capMs: 8 * 60 * 60 * 1000,
+    stepMs: 2000,
+  },
+
+  audio: {
+    stampMs: 1400,
   },
 
   balance: {

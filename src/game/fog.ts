@@ -6,6 +6,7 @@ export type FogField = {
   cellM: number;
   revealed: Float32Array;
   target: Float32Array;
+  version: number;
 };
 
 export function createFog(widthM: number, heightM: number): FogField {
@@ -18,6 +19,7 @@ export function createFog(widthM: number, heightM: number): FogField {
     cellM,
     revealed: new Float32Array(cols * rows),
     target: new Float32Array(cols * rows),
+    version: 0,
   };
 }
 
@@ -41,20 +43,46 @@ export function revealCircle(fog: FogField, x: number, y: number, radiusM: numbe
       const d = Math.sqrt(d2);
       const edge = Math.max(0, Math.min(1, (radiusM - d) / (fog.cellM * 1.6)));
       const i = idx(fog, c, r);
-      fog.target[i] = Math.max(fog.target[i], edge);
+      if (edge > fog.target[i]) {
+        fog.target[i] = edge;
+        fog.version += 1;
+      }
     }
   }
 }
 
 export function tickFog(fog: FogField, dtMs: number) {
   const k = Math.min(1, dtMs / 180);
+  let changed = false;
   for (let i = 0; i < fog.revealed.length; i++) {
     const t = fog.target[i];
     const v = fog.revealed[i];
     if (v === t) continue;
     fog.revealed[i] = v + (t - v) * k;
     if (Math.abs(fog.revealed[i] - t) < 0.01) fog.revealed[i] = t;
+    changed = true;
   }
+  if (changed) fog.version += 1;
+}
+
+export function packFog(fog: FogField): string {
+  const bytes = new Uint8Array(Math.ceil(fog.target.length / 8));
+  for (let i = 0; i < fog.target.length; i++) {
+    if (fog.target[i] >= 0.45) bytes[i >> 3] |= 1 << (i & 7);
+  }
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+export function unpackFog(fog: FogField, packed: string) {
+  const bin = atob(packed);
+  for (let i = 0; i < fog.target.length; i++) {
+    const on = (bin.charCodeAt(i >> 3) & (1 << (i & 7))) !== 0;
+    fog.target[i] = on ? 1 : 0;
+    fog.revealed[i] = on ? 1 : 0;
+  }
+  fog.version += 1;
 }
 
 export function fogAt(fog: FogField, x: number, y: number): number {
